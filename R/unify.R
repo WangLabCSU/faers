@@ -64,7 +64,7 @@ unify_ascii_demo <- function(data, year, quarter) {
     # AGE FILED TO YEARS
     data[, age := as.numeric(age)]
     data[, age_in_years := data.table::fcase(
-        age_cod == "DEC", age * 12L,
+        age_cod == "DEC", age * 10L,
         age_cod == "YR" | age_cod == "YEAR", age,
         age_cod == "MON", age / 12L,
         age_cod == "WK" | age_cod == "WEEK", age / 52L,
