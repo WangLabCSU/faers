@@ -23,8 +23,8 @@ jobs:
           - {os: macos-latest,   r: 'release'}
           - {os: windows-latest, r: 'release'}
           - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release'}
-          - {os: ubuntu-latest,   r: 'release'}
-          - {os: ubuntu-latest,   r: 'oldrel-1'}
+          - {os: ubuntu-latest,   r: 'release',  legacy_bh: true}
+          - {os: ubuntu-latest,   r: 'oldrel-1', legacy_bh: true}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -43,7 +43,11 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          # Older BiocParallel patches need Boost's two-argument construct_n.
+          # Use the archive URL so pak resolves transitive BH dependencies too.
+          extra-packages: |
+            any::rcmdcheck
+            ${{ matrix.config.legacy_bh && 'BH=url::https://cloud.r-project.org/src/contrib/Archive/BH/BH_1.90.0-1.tar.gz' || '' }}
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2
