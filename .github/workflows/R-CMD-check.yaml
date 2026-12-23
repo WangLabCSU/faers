@@ -23,8 +23,9 @@ jobs:
           - {os: macos-latest,   r: 'release'}
           - {os: windows-latest, r: 'release'}
           - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release'}
-          - {os: ubuntu-latest,   r: 'release'}
-          - {os: ubuntu-latest,   r: 'oldrel-1'}
+          # BiocParallel's boost_patch_1_87 calls the two-argument construct_n.
+          - {os: ubuntu-latest,   r: 'release',  bh: 'BH@1.90.0-1'}
+          - {os: ubuntu-latest,   r: 'oldrel-1', bh: 'BH@1.90.0-1'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -43,7 +44,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: any::rcmdcheck ${{ matrix.config.bh }}
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2
