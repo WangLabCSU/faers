@@ -53,7 +53,7 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - { os: ubuntu-latest, r: 'devel', bioc: '3.23', cont: "bioconductor/bioconductor_docker:devel", rspm: "https://packagemanager.rstudio.com/cran/__linux__/jammy/latest" }
+          - { os: ubuntu-latest, r: 'devel', cont: "bioconductor/bioconductor_docker:devel", rspm: "https://packagemanager.rstudio.com/cran/__linux__/jammy/latest" }
           - { os: macOS-latest, r: 'release', bioc: '3.23'}
           - { os: windows-latest, r: 'release', bioc: '3.23'}
           ## Check https://github.com/r-lib/actions/tree/master/examples
@@ -156,7 +156,9 @@ jobs:
           remotes::install_cran("BiocManager")
         shell: Rscript {0}
 
+      # The Linux container already provides the matching Bioconductor version.
       - name: Set BiocVersion
+        if: runner.os != 'Linux'
         run: |
           BiocManager::install(version = "${{ matrix.config.bioc }}", ask = FALSE, force = TRUE)
         shell: Rscript {0}
