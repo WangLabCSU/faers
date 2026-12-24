@@ -86,6 +86,7 @@ parse_ascii <- function(path, year, quarter) {
         } else {
             out <- read_ascii(file, verbose = FALSE)
         }
+        escape_invalid_utf8(out)
         unify_ascii(out, field = field, year = year, quarter = quarter)
         out[!is.na(primaryid)]
     }, list(file = files, field = fields), NULL)
@@ -95,6 +96,19 @@ parse_ascii <- function(path, year, quarter) {
         year = year, quarter = quarter,
         deletedCases = deleted_cases
     )
+}
+
+# Escape malformed bytes in place without guessing the source encoding (#24).
+escape_invalid_utf8 <- function(data) {
+    for (j in which(vapply(data, is.character, logical(1L)))) {
+        x <- data[[j]]
+        bad <- which(!validUTF8(x))
+        if (length(bad)) {
+            value <- iconv(x[bad], from = "UTF-8", to = "UTF-8", sub = "byte")
+            data.table::set(data, i = bad, j = j, value = value)
+        }
+    }
+    invisible(data)
 }
 
 read_ascii_deleted_cases <- function(path, year, quarter) {
