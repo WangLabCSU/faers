@@ -1,5 +1,8 @@
 # faers 1.5.7
 
+* `faers_parse()` now escapes invalid UTF-8 bytes in ASCII table text as
+  hexadecimal tags such as `<ad>` to prevent string width errors (#24).
+
 * Added `faers_compare()`, a multi-group comparison entry point that runs one
   orchestrated analysis over several drug exposure definitions in a single
   study scope. It returns the group summary, the per-group event spectrum, the
