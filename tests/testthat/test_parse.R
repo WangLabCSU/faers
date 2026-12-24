@@ -26,3 +26,13 @@ testthat::test_that("Parsing FAERS ascii data works well", {
     testthat::expect_false(data2@standardization)
     testthat::expect_equal(data2@format, "ascii")
 })
+
+testthat::test_that("Age in decades is correctly converted to years", {
+    data <- faers_parse(
+        internal_file("extdata", "faers_ascii_2017q2.zip"),
+        compress_dir = tempdir()
+    )
+    demo <- data@data$demo
+    testthat::expect_equal(demo[age_cod == "DEC", age], 8)
+    testthat::expect_equal(demo[age_cod == "DEC", age_in_years], 80)
+})
