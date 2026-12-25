@@ -35,7 +35,6 @@ Suggests:
     DBI,
     duckdb,
     knitr,
-    pak,
     rmarkdown,
     testthat (>= 3.0.0),
     withr
